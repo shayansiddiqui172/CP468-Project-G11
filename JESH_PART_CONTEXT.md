@@ -1,4 +1,4 @@
-# Expectiminimax and experiments (Person C: Jesh)
+# JESH part context: Expectiminimax and experiments (Person C)
 
 Reference for the team. **These are notes, not slide text.** The presentation rules give a
 zero if AI tools are used to create the presentation, so write the slides in your own words,
