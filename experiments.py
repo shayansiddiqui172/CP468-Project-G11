@@ -32,7 +32,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-from agents import available_agents, make_agent
+from agents import REGISTRY, available_agents, make_agent
 from game import GameState
 from play import play_game
 
@@ -262,7 +262,9 @@ def main(argv=None):
     missing = [a for a in agents if a not in ready]
     if missing or "human" in agents:
         raise SystemExit(f"Cannot run {missing or ['human']}. Finished agents: {', '.join(ready)}")
-    if len(set(agents)) < 2:
+    # a fixed order, so the seeds do not depend on the order typed after --agents
+    agents = sorted(set(agents), key=list(REGISTRY).index)
+    if len(agents) < 2:
         raise SystemExit("Need at least two different agents to play games.")
     if args.games % 2:
         print("Warning: with an odd number of games one agent moves first once more than the other.")

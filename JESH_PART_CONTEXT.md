@@ -9,19 +9,22 @@ by hand. These notes were drafted with an AI assistant.
 | Item | State |
 | --- | --- |
 | `agents/expectiminimax_agent.py` | Written and tested |
-| `experiments.py` (test harness) | Written and tested; trial runs against the random agent only |
-| Minimax, Alpha-Beta (Person B) | Not in the repo yet |
-| Gemini agent (Person D) | Not in the repo yet |
-| Final results, charts, report sections | Waiting for the agents above |
+| `experiments.py` (test harness) | Written; tried with all agents except Gemini |
+| Minimax, Alpha-Beta (Person B) | In the repo, tests pass |
+| Gemini agent (Person D) | In the repo; not yet run against the real API |
+| Final results, charts, report sections | Not done |
 
-## What I need from you
+## Still needed
 
-- **Person B:** `MinimaxAgent` and `AlphaBetaAgent` must work with no constructor arguments.
-  On 5x5 they need a depth limit (please call the argument `max_depth`); a full 5x5 search
-  will not finish and would stall the harness. Please also tell me exactly what
-  `nodes_evaluated` counts, so the comparison is fair.
-- **Person D:** count random fallback moves in `self.fallbacks`; the harness records it.
+- **Person D (or anyone with a key):** run a short Gemini check, then look at the `fallbacks`
+  column. Any API error, including a rate limit, becomes a random move.
+
+      python experiments.py --agents gemini random --games 4 --sizes 3 --slips 0 --out results/gemini-check
+
+- **Person D:** the assignment asks for Gemini configuration files; decide whether the
+  environment variable is enough.
 - **Everyone:** confirm the rules the code uses now: 4 in a row on 5x5, 20% slip chance.
+- **Me:** final experiment runs, then my report sections.
 
 ## How to run
 
@@ -30,7 +33,7 @@ by hand. These notes were drafted with an AI assistant.
     python experiments.py                         # all finished agents except Gemini
     python experiments.py --games 10 --out results/quick
     python experiments.py --agents gemini expectiminimax --games 10 --sizes 3 --out results/gemini
-    python experiments.py --sizes 5 --option expectiminimax:max_depth=3 --out results/depth3
+    python experiments.py --sizes 5 --option expectiminimax:max_depth=2 --out results/depth2
 
 Give each run its own `--out` folder, or it overwrites earlier results.
 `main.py` does not pass the slip value to agents, so there Expectiminimax assumes 20%.
@@ -73,7 +76,8 @@ the winning move can still slip.
 **Speed-ups**
 - All moves from one board share the same landing squares, so each child is valued once.
 - A cache (transposition table) searches each board once; it is cleared before every move.
-- On 5x5 the search stops after 2 moves (ours and the reply) and uses a heuristic.
+- On 5x5 the search stops after 3 moves (ours, the reply, ours) and uses a heuristic. This is
+  the same setting Minimax and Alpha-Beta use (`agents/search_common.py`).
 
 **Heuristic.** If the side to move needs one more mark, the position scores strongly for that
 side. Otherwise it counts lines only one player has marks in, each extra mark worth 10 times
@@ -94,16 +98,24 @@ Outputs in `--out`: `games.csv` (every game), `summary.csv` (wins, losses, draws
 
 ## Trial numbers (not final)
 
-First move on an empty board, one machine (a Mac). Times will differ elsewhere.
+One move from an empty board, one run on a Mac. Times will differ elsewhere. 5x5 is depth 3.
+
+| Agent, no slip | 3x3 nodes | 3x3 time | 5x5 nodes | 5x5 time |
+| --- | --- | --- | --- | --- |
+| Minimax | 549,946 | 1.34 s | 14,426 | 0.15 s |
+| Alpha-Beta | 18,297 | 0.048 s | 2,360 | 0.025 s |
+| Alpha-Beta with move ordering | 11,758 | 0.034 s | 675 | 0.007 s |
+| Expectiminimax, cache off | 549,946 | 1.41 s | 14,426 | 0.15 s |
+| Expectiminimax, cached | 5,478 | 0.040 s | 7,526 | 0.098 s |
+
+Expectiminimax with slip 0.2:
 
 | Setting | Nodes | Time |
 | --- | --- | --- |
-| 3x3, no slip, cache off | 549,946 | 1.4 s |
-| 3x3, no slip | 5,478 | 0.04 s |
-| 3x3, slip 0.2 | 21,645 | 0.04 s |
-| 5x5, slip 0.2, depth 2 (default) | 1,251 | 0.007 s |
-| 5x5, slip 0.2, depth 3 | 21,951 | 0.1 s |
-| 5x5, slip 0.2, depth 4 | 249,651 | 1.2 s |
+| 3x3 | 21,645 | 0.04 s |
+| 5x5, depth 2 | 1,251 | 0.007 s |
+| 5x5, depth 3 (default) | 21,951 | 0.1 s |
+| 5x5, depth 4 | 249,651 | 1.2 s |
 
 Expectiminimax against the random agent, 100 games per row, seed 468:
 
@@ -112,11 +124,17 @@ Expectiminimax against the random agent, 100 games per row, seed 468:
 | 3x3 | 0 | 91 | 9 | 0 |
 | 3x3 | 0.2 | 91 | 7 | 2 |
 | 5x5 | 0 | 100 | 0 | 0 |
-| 5x5 | 0.2 | 98 | 1 | 1 |
+| 5x5 | 0.2 | 100 | 0 | 0 |
 
 ## Cautions for the final results
 
-- Nodes here = boards actually searched (cached ones are not counted) plus chance nodes.
+- Node counts: Minimax and Alpha-Beta count every board the search visits. Expectiminimax
+  counts boards it actually searches (not cached ones) plus chance nodes.
+- Expectiminimax searches fewer nodes than Alpha-Beta on 3x3 because of its cache, not
+  because it prunes. Report it with the cache on and off:
+  `--option expectiminimax:use_cache=false`.
+- The 5x5 heuristics differ: Expectiminimax also checks for an immediate threat.
+- Minimax and Alpha-Beta assume moves never slip.
 - Compare agents on 5x5 at the same depth.
 - With no slip, two non-random agents replay the same games; check `different_games` before
   quoting a win rate.

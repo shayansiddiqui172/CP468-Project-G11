@@ -36,10 +36,10 @@ search is plain minimax.
 from functools import lru_cache
 
 from agents.base import Agent
+# One depth setting for Minimax, Alpha-Beta and Expectiminimax, so matches on
+# boards bigger than 3x3 compare agents that look equally far ahead.
+from agents.search_common import AUTO, AUTO_DEPTH_BIG_BOARD
 from game import EMPTY
-
-AUTO = "auto"
-AUTO_DEPTH_BIG_BOARD = 2   # our move and the reply, on boards bigger than 3x3
 
 
 @lru_cache(maxsize=None)

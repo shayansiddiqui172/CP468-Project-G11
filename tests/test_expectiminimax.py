@@ -94,7 +94,15 @@ class ExpectiminimaxTests(unittest.TestCase):
         agent = make_agent("expectiminimax")
         state = GameState(5)
         self.assertIn(agent.choose_move(state), state.legal_moves())
-        self.assertLess(agent.nodes_evaluated, 10000)
+        self.assertLess(agent.nodes_evaluated, 30000)
+
+    def test_5x5_looks_as_far_ahead_as_minimax(self):
+        state = play(GameState(5), [(2, 2), (1, 1), (2, 1)])
+        minimax = make_agent("minimax")
+        uncached = ExpectiminimaxAgent(slip=0, use_cache=False)
+        minimax.choose_move(state)
+        uncached.choose_move(state)
+        self.assertEqual(uncached.nodes_evaluated, minimax.nodes_evaluated)
 
     def test_heuristic_is_bounded_and_symmetric(self):
         rng = random.Random(1)
