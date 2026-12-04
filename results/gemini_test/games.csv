@@ -1,0 +1,5 @@
+board,win_length,slip,game,seed,x,o,winner,moves,slipped,x_moves,x_nodes,x_time_s,x_fallbacks,o_moves,o_nodes,o_time_s,o_fallbacks
+3,3,0.0,0,3146369043,random,gemini,O,8,0,4,4,4.1e-05,,4,4,4.753192,0
+3,3,0.0,1,2179544249,gemini,random,X,5,0,3,3,1.906514,0,2,2,5.3e-05,
+3,3,0.0,2,2712392064,random,gemini,O,6,0,3,3,5.4e-05,,3,3,5.677249,0
+3,3,0.0,3,3499995529,gemini,random,X,5,0,3,3,3.634472,0,2,2,1.9e-05,
