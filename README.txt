@@ -51,6 +51,9 @@ Writes games.csv, summary.csv, benchmark.csv, summary.md (and .png charts if mat
 into --out (default results/). The same --seed gives the same games again; timings differ per computer.
 Gemini replies cannot be repeated exactly, and Gemini needs the API key from step 1.
 
+Peak memory for one move (written to memory.csv; --games 0 skips the games):
+  python experiments.py --games 0 --memory --out results/memory
+
 Game trees for Minimax, Alpha-Beta and Expectiminimax, drawn from one small position:
   python game_trees.py                                            # writes results/trees/*.png
 
@@ -59,7 +62,7 @@ The results we report are saved in results/ (see results/README.txt for the comm
 5. TESTS
 --------
   python -m unittest discover -s tests
-(51 tests. Takes up to a minute: the Minimax tests search the whole 3x3 tree.)
+(52 tests. Takes up to a minute: the Minimax tests search the whole 3x3 tree.)
 
 6. AGENT OPTIONS
 ----------------

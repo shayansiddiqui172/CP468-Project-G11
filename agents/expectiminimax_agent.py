@@ -98,6 +98,7 @@ class ExpectiminimaxAgent(Agent):
         self.use_cache = use_cache
         self.chance_nodes = 0      # chance nodes in the last search
         self.move_values = {}      # move -> expected value, from the last search
+        self.table_size = 0        # boards held in the transposition table after the last search
         self._cache = {}
         self._me = None
 
@@ -114,6 +115,7 @@ class ExpectiminimaxAgent(Agent):
 
         self.nodes_evaluated += 1                      # the root MAX node
         self.move_values = self._chance_values(state, depth)
+        self.table_size = len(self._cache)
         # Ties go to the first move in row-major order, so results are repeatable.
         best = max(self.move_values.values())
         return next(m for m, v in self.move_values.items() if v >= best - 1e-12)

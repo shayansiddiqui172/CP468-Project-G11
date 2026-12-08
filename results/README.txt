@@ -36,6 +36,24 @@ no_cache/         Expectiminimax with its table of searched boards turned off, b
                       python experiments.py --agents expectiminimax random --games 0
                           --option expectiminimax:use_cache=false --out results/no_cache
 
+memory/           Peak memory while choosing one move (memory.csv), measured with Python's
+                  tracemalloc. table_entries is the number of boards Expectiminimax stored.
+                      python experiments.py --games 0 --memory --out results/memory
+
+memory_no_cache/  The same for Expectiminimax with its table turned off.
+                      python experiments.py --agents expectiminimax random --games 0 --memory
+                          --option expectiminimax:use_cache=false --out results/memory_no_cache
+
+memory_no_trace/  The same for Alpha-Beta without the record it keeps for --show-trace.
+                      python experiments.py --agents alphabeta random --games 0 --memory
+                          --option alphabeta:trace_depth=0 --out results/memory_no_trace
+
+memory_depth4/    The same on 5x5 at depth 4.
+                      python experiments.py --agents minimax alphabeta expectiminimax --sizes 5
+                          --games 0 --memory --option minimax:max_depth=4
+                          --option alphabeta:max_depth=4 --option expectiminimax:max_depth=4
+                          --out results/memory_depth4
+
 trees/            Game trees for Minimax, Alpha-Beta and Expectiminimax from one position.
                       python game_trees.py
 

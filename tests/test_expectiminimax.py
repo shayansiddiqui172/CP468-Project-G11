@@ -148,6 +148,19 @@ class HarnessTests(unittest.TestCase):
         for row in summary:
             self.assertEqual(int(row["wins"]) + int(row["losses"]) + int(row["draws"]), 6)
 
+    def test_memory_option_writes_peak_memory_and_table_size(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(io.StringIO()):
+            experiments.main(["--agents", "expectiminimax", "alphabeta", "--sizes", "3", "--slips", "0",
+                              "--games", "0", "--repeats", "1", "--memory", "--out", folder])
+            with open(os.path.join(folder, "memory.csv")) as f:
+                rows = {(r["agent"], r["position"]): r for r in csv.DictReader(f)}
+        self.assertEqual(len(rows), 4)
+        for row in rows.values():
+            self.assertGreater(float(row["peak_kib"]), 0)
+        # every board that can follow an empty 3x3 board is stored exactly once
+        self.assertEqual(rows[("expectiminimax", "empty")]["table_entries"], "5477")
+        self.assertEqual(rows[("alphabeta", "empty")]["table_entries"], "")
+
     def test_option_parsing(self):
         self.assertEqual(experiments.parse_options(["a:max_depth=3", "a:use_cache=false", "b:x=none"]),
                          {"a": {"max_depth": 3, "use_cache": False}, "b": {"x": None}})

@@ -1,0 +1,9 @@
+board,slip,position,agent,peak_kib,table_entries
+3,0.0,empty,alphabeta,12.3,
+3,0.0,after 2 moves,alphabeta,9.2,
+3,0.2,empty,alphabeta,12.3,
+3,0.2,after 2 moves,alphabeta,9.2,
+5,0.0,empty,alphabeta,11.8,
+5,0.0,after 6 moves,alphabeta,9.8,
+5,0.2,empty,alphabeta,11.8,
+5,0.2,after 6 moves,alphabeta,9.8,

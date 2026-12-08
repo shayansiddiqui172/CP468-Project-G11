@@ -1,0 +1,25 @@
+board,slip,position,agent,peak_kib,table_entries
+3,0.0,empty,minimax,16.3,
+3,0.0,after 2 moves,minimax,12.2,
+3,0.0,empty,alphabeta,35.4,
+3,0.0,after 2 moves,alphabeta,23.3,
+3,0.0,empty,expectiminimax,1391.5,5477
+3,0.0,after 2 moves,expectiminimax,138.7,616
+3,0.2,empty,minimax,16.3,
+3,0.2,after 2 moves,minimax,12.2,
+3,0.2,empty,alphabeta,35.4,
+3,0.2,after 2 moves,alphabeta,23.3,
+3,0.2,empty,expectiminimax,1497.4,5477
+3,0.2,after 2 moves,expectiminimax,149.4,616
+5,0.0,empty,minimax,12.9,
+5,0.0,after 6 moves,minimax,10.8,
+5,0.0,empty,alphabeta,282.9,
+5,0.0,after 6 moves,alphabeta,155.4,
+5,0.0,empty,expectiminimax,2699.7,7525
+5,0.0,after 6 moves,expectiminimax,1194.8,3268
+5,0.2,empty,minimax,12.9,
+5,0.2,after 6 moves,minimax,10.8,
+5,0.2,empty,alphabeta,282.9,
+5,0.2,after 6 moves,alphabeta,155.4,
+5,0.2,empty,expectiminimax,2716.0,7525
+5,0.2,after 6 moves,expectiminimax,1204.1,3268

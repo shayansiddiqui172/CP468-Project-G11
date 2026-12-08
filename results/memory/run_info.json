@@ -1,0 +1,36 @@
+{
+  "command": [
+    "--games",
+    "0",
+    "--memory",
+    "--out",
+    "results/memory"
+  ],
+  "settings": {
+    "agents": null,
+    "sizes": [
+      3,
+      5
+    ],
+    "slips": [
+      0.0,
+      0.2
+    ],
+    "games": 0,
+    "win": null,
+    "seed": 468,
+    "repeats": 3,
+    "option": [],
+    "memory": true,
+    "out": "results/memory"
+  },
+  "agents": [
+    "random",
+    "minimax",
+    "alphabeta",
+    "expectiminimax"
+  ],
+  "date": "2026-12-07T23:06:27",
+  "python": "3.9.6",
+  "machine": "macOS-27.2.1-arm64-arm-64bit"
+}

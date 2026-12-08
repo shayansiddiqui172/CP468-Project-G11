@@ -12,6 +12,7 @@ Written to --out (default: results/):
   benchmark.csv   nodes and time to choose one move from fixed positions
   summary.md      the two tables, ready to copy into the report
   run_info.json   the settings used, so a run can be repeated
+  memory.csv      peak memory for one move from the same positions (only with --memory)
   *.png           charts (only if matplotlib is installed)
 
 Fairness and repeatability:
@@ -22,6 +23,7 @@ Fairness and repeatability:
 """
 import argparse
 import csv
+import gc
 import itertools
 import json
 import platform
@@ -29,6 +31,7 @@ import random
 import statistics
 import sys
 import time
+import tracemalloc
 from datetime import datetime
 from pathlib import Path
 
@@ -49,6 +52,7 @@ SUMMARY_FIELDS = ["board", "slip", "agent", "opponent", "games", "wins", "losses
                   "win_rate", "not_lose_rate", "nodes_per_move", "ms_per_move",
                   "fallbacks", "different_games"]
 BENCH_FIELDS = ["board", "slip", "position", "agent", "nodes", "median_ms", "move"]
+MEMORY_FIELDS = ["board", "slip", "position", "agent", "peak_kib", "table_entries"]
 
 
 def parse_options(items):
@@ -171,6 +175,33 @@ def benchmark(sizes, slips, agents, options, repeats, k):
     return rows
 
 
+def memory_use(sizes, slips, agents, options, k):
+    """Peak memory allocated while choosing ONE move from the benchmark positions.
+
+    Measured in a separate pass because tracing every allocation slows the search,
+    so these moves are never the ones that are timed."""
+    rows = []
+    for n, slip, name in itertools.product(sizes, slips, agents):
+        if name in ("random", "gemini"):
+            continue
+        for label, moves in POSITIONS.get(n, {"empty": []}).items():
+            state = GameState(n, k)
+            for move in moves:
+                state = state.apply(move)
+            print(f"  memory {n}x{n} slip={slip:g} {name}, {label}", flush=True)
+            agent = build_agent(name, slip, 0, options)
+            gc.collect()                  # so leftovers of the previous search are not counted
+            tracemalloc.start()
+            agent.choose_move(state)
+            peak = tracemalloc.get_traced_memory()[1]
+            tracemalloc.stop()
+            rows.append({"board": n, "slip": slip, "position": label, "agent": name,
+                         "peak_kib": round(peak / 1024, 1),
+                         # boards kept in the transposition table, for agents that have one
+                         "table_entries": getattr(agent, "table_size", "")})
+    return rows
+
+
 def write_csv(path, fields, rows):
     with open(path, "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=fields)
@@ -251,6 +282,7 @@ def build_parser():
     p.add_argument("--seed", type=int, default=468)
     p.add_argument("--repeats", type=int, default=3, help="timing repeats in the benchmark")
     p.add_argument("--option", action="append", default=[], help="agent setting, e.g. expectiminimax:max_depth=3")
+    p.add_argument("--memory", action="store_true", help="also record peak memory for one move (memory.csv)")
     p.add_argument("--out", default="results")
     return p
 
@@ -299,9 +331,13 @@ def main(argv=None):
     write_csv(out / "summary.csv", SUMMARY_FIELDS, summary)
     bench = benchmark(args.sizes, args.slips, agents, options, args.repeats, args.win)
     write_csv(out / "benchmark.csv", BENCH_FIELDS, bench)
-    (out / "summary.md").write_text(
-        "## Game results\n\n" + markdown_table(SUMMARY_FIELDS, summary)
-        + "\n\n## Search benchmark (one move)\n\n" + markdown_table(BENCH_FIELDS, bench) + "\n")
+    tables = ("## Game results\n\n" + markdown_table(SUMMARY_FIELDS, summary)
+              + "\n\n## Search benchmark (one move)\n\n" + markdown_table(BENCH_FIELDS, bench) + "\n")
+    if args.memory:
+        memory = memory_use(args.sizes, args.slips, agents, options, args.win)
+        write_csv(out / "memory.csv", MEMORY_FIELDS, memory)
+        tables += "\n## Peak memory (one move)\n\n" + markdown_table(MEMORY_FIELDS, memory) + "\n"
+    (out / "summary.md").write_text(tables)
     make_charts(out, summary, bench)
     print(f"Done in {time.time() - started:.1f}s. Results are in {out}/")
 

@@ -1,0 +1,9 @@
+board,slip,position,agent,peak_kib,table_entries
+3,0.0,empty,expectiminimax,24.5,0
+3,0.0,after 2 moves,expectiminimax,18.1,0
+3,0.2,empty,expectiminimax,25.7,0
+3,0.2,after 2 moves,expectiminimax,18.9,0
+5,0.0,empty,expectiminimax,18.3,0
+5,0.0,after 6 moves,expectiminimax,14.9,0
+5,0.2,empty,expectiminimax,19.9,0
+5,0.2,after 6 moves,expectiminimax,15.6,0

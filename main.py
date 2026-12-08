@@ -59,4 +59,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except RuntimeError as problem:      # e.g. the Gemini agent without an API key
+        raise SystemExit(f"Cannot continue: {problem}")
