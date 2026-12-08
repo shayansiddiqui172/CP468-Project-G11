@@ -1,0 +1,5 @@
+board,slip,position,agent,nodes,median_ms,move
+5,0.0,empty,alphabeta,2571,26.74,"(3,3)"
+5,0.0,after 6 moves,alphabeta,7200,80.273,"(4,4)"
+5,0.2,empty,alphabeta,2571,26.915,"(3,3)"
+5,0.2,after 6 moves,alphabeta,7200,79.98,"(4,4)"

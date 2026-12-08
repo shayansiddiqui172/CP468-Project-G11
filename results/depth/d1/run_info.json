@@ -1,0 +1,52 @@
+{
+  "command": [
+    "--agents",
+    "minimax",
+    "alphabeta",
+    "expectiminimax",
+    "--sizes",
+    "5",
+    "--games",
+    "0",
+    "--option",
+    "minimax:max_depth=1",
+    "--option",
+    "alphabeta:max_depth=1",
+    "--option",
+    "expectiminimax:max_depth=1",
+    "--out",
+    "results/depth/d1"
+  ],
+  "settings": {
+    "agents": [
+      "minimax",
+      "alphabeta",
+      "expectiminimax"
+    ],
+    "sizes": [
+      5
+    ],
+    "slips": [
+      0.0,
+      0.2
+    ],
+    "games": 0,
+    "win": null,
+    "seed": 468,
+    "repeats": 3,
+    "option": [
+      "minimax:max_depth=1",
+      "alphabeta:max_depth=1",
+      "expectiminimax:max_depth=1"
+    ],
+    "out": "results/depth/d1"
+  },
+  "agents": [
+    "minimax",
+    "alphabeta",
+    "expectiminimax"
+  ],
+  "date": "2026-12-03T20:40:52",
+  "python": "3.9.6",
+  "machine": "macOS-27.2.1-arm64-arm-64bit"
+}

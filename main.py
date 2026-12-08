@@ -3,7 +3,7 @@
 Examples:
   python main.py --mode human-vs-ai --ai random
   python main.py --mode ai-vs-ai --x random --o random --size 5
-  python main.py --mode human-vs-ai --ai alphabeta --show-trace     (once Person B adds it)
+  python main.py --mode human-vs-ai --ai alphabeta --show-trace
   python main.py --list-agents
 """
 import argparse
@@ -30,6 +30,11 @@ def build_parser():
     return p
 
 
+def build_agent(name, slip):
+    """Expectiminimax has to be told the slip chance of the game being played."""
+    return make_agent(name, slip=slip) if name == "expectiminimax" else make_agent(name)
+
+
 def main(argv=None):
     args = build_parser().parse_args(argv)
     if args.list_agents:
@@ -37,14 +42,14 @@ def main(argv=None):
         return
     rng = random.Random(args.seed)
     if args.mode == "human-vs-ai":
-        human, ai = make_agent("human"), make_agent(args.ai)
+        human, ai = make_agent("human"), build_agent(args.ai, args.slip)
         x, o = (human, ai) if args.human_plays == "X" else (ai, human)
         play_game(x, o, args.size, args.win, args.slip, rng, verbose=True, show_trace=args.show_trace)
         return
 
     tally = {"X": 0, "O": 0, None: 0}
     for g in range(args.games):
-        x, o = make_agent(args.x), make_agent(args.o)
+        x, o = build_agent(args.x, args.slip), build_agent(args.o, args.slip)
         result = play_game(x, o, args.size, args.win, args.slip, rng,
                            verbose=(args.games == 1), show_trace=args.show_trace)
         tally[result["winner"]] += 1

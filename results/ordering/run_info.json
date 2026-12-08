@@ -1,0 +1,42 @@
+{
+  "command": [
+    "--agents",
+    "alphabeta",
+    "random",
+    "--games",
+    "0",
+    "--option",
+    "alphabeta:ordering=true",
+    "--out",
+    "results/ordering"
+  ],
+  "settings": {
+    "agents": [
+      "alphabeta",
+      "random"
+    ],
+    "sizes": [
+      3,
+      5
+    ],
+    "slips": [
+      0.0,
+      0.2
+    ],
+    "games": 0,
+    "win": null,
+    "seed": 468,
+    "repeats": 3,
+    "option": [
+      "alphabeta:ordering=true"
+    ],
+    "out": "results/ordering"
+  },
+  "agents": [
+    "random",
+    "alphabeta"
+  ],
+  "date": "2026-12-07T22:48:51",
+  "python": "3.9.6",
+  "machine": "macOS-27.2.1-arm64-arm-64bit"
+}

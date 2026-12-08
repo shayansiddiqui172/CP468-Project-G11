@@ -4,15 +4,19 @@ Reference for the team. **These are notes, not slide text.** The presentation ru
 zero if AI tools are used to create the presentation, so write the slides in your own words,
 by hand. These notes were drafted with an AI assistant.
 
-## Status (December 3, 2026)
+## Status (December 7, 2026)
 
 | Item | State |
 | --- | --- |
 | `agents/expectiminimax_agent.py` | Written and tested |
-| `experiments.py` (test harness) | Written; tried with all agents except Gemini |
+| `experiments.py` (test harness) | Written and tested |
 | Minimax, Alpha-Beta (Person B) | In the repo, tests pass |
-| Gemini agent (Person D) | In the repo; not yet run against the real API |
-| Final results, charts, report sections | Not done |
+| Gemini agent (Person D) | In the repo; 4 games against random only |
+| Final results and charts | Saved in `results/` (see `results/README.txt`); no Gemini matchups |
+| Game trees for the poster | `results/trees/`, made by `game_trees.py` |
+| Report sections | Not done |
+
+The numbers below are from the first trial run. Use the files in `results/` for the report.
 
 ## Still needed
 
@@ -36,7 +40,7 @@ by hand. These notes were drafted with an AI assistant.
     python experiments.py --sizes 5 --option expectiminimax:max_depth=2 --out results/depth2
 
 Give each run its own `--out` folder, or it overwrites earlier results.
-`main.py` does not pass the slip value to agents, so there Expectiminimax assumes 20%.
+`main.py` and `experiments.py` both tell Expectiminimax the game's slip value.
 
 ## How Expectiminimax works
 

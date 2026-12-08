@@ -10,8 +10,9 @@ import zipfile
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TOP = "CP468-Project-G11"
-SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", ".venv", "venv", "env", "node_modules"}
-SKIP_FILES = {".DS_Store", ".env", "README.md", "JESH_PART_CONTEXT.md"}   # README.txt replaces README.md
+SKIP_DIRS = {"__pycache__", ".git", ".pytest_cache", ".venv", "venv", "env", "node_modules", "docs"}
+SKIP_FILES = {".DS_Store", ".env", "README.md",                           # README.txt replaces README.md
+              "README_TEAM.md", "JESH_PART_CONTEXT.md", "PROJECT_OUTLINE.md"}   # team notes
 SKIP_SUFFIXES = (".pyc", ".zip")
 SECRET_PATTERNS = [
     re.compile(r"AIza[0-9A-Za-z_\-]{30,}"),                          # Google / Gemini keys

@@ -104,6 +104,12 @@ class ExpectiminimaxTests(unittest.TestCase):
         uncached.choose_move(state)
         self.assertEqual(uncached.nodes_evaluated, minimax.nodes_evaluated)
 
+    def test_main_tells_the_agent_the_slip_chance_of_the_game(self):
+        import main
+        self.assertEqual(main.build_agent("expectiminimax", 0.0).slip, 0.0)
+        self.assertEqual(main.build_agent("expectiminimax", 0.3).slip, 0.3)
+        self.assertEqual(main.build_agent("minimax", 0.3).name, "minimax")
+
     def test_heuristic_is_bounded_and_symmetric(self):
         rng = random.Random(1)
         for _ in range(200):
