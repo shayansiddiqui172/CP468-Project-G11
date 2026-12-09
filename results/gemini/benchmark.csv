@@ -1,0 +1,13 @@
+board,slip,position,agent,nodes,median_ms,move
+3,0.0,empty,minimax,549946,858.276,"(1,1)"
+3,0.0,after 2 moves,minimax,6812,10.482,"(1,2)"
+3,0.0,empty,alphabeta,18297,29.49,"(1,1)"
+3,0.0,after 2 moves,alphabeta,703,1.152,"(1,2)"
+3,0.0,empty,expectiminimax,5478,23.814,"(1,1)"
+3,0.0,after 2 moves,expectiminimax,617,1.911,"(1,2)"
+3,0.2,empty,minimax,549946,857.327,"(1,1)"
+3,0.2,after 2 moves,minimax,6812,10.602,"(1,2)"
+3,0.2,empty,alphabeta,18297,29.406,"(1,1)"
+3,0.2,after 2 moves,alphabeta,703,1.153,"(1,2)"
+3,0.2,empty,expectiminimax,21645,27.135,"(2,2)"
+3,0.2,after 2 moves,expectiminimax,1958,2.113,"(1,2)"

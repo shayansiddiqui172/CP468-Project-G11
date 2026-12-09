@@ -1,0 +1,49 @@
+{
+  "command": [
+    "--agents",
+    "gemini",
+    "random",
+    "minimax",
+    "alphabeta",
+    "expectiminimax",
+    "--games",
+    "10",
+    "--sizes",
+    "3",
+    "--out",
+    "results/gemini"
+  ],
+  "settings": {
+    "agents": [
+      "gemini",
+      "random",
+      "minimax",
+      "alphabeta",
+      "expectiminimax"
+    ],
+    "sizes": [
+      3
+    ],
+    "slips": [
+      0.0,
+      0.2
+    ],
+    "games": 10,
+    "win": null,
+    "seed": 468,
+    "repeats": 3,
+    "option": [],
+    "memory": false,
+    "out": "results/gemini"
+  },
+  "agents": [
+    "random",
+    "minimax",
+    "alphabeta",
+    "expectiminimax",
+    "gemini"
+  ],
+  "date": "2026-12-08T19:42:46",
+  "python": "3.15.2",
+  "machine": "macOS-26.2-arm64-arm-64bit-Mach-O"
+}
